@@ -127,22 +127,11 @@
 (check-expect (find "F1" D6) 1)
 (check-expect (find "F3" D6) 3)
 
-;(define (find--element n e) false) ;stubs
-;(define (find--loe n loe)   false)
+(define (find--element n e) false) ;stubs
+(define (find--loe n loe)   false)
 
 (define (find n e)
-  (local [(define (find--element n e)
-            (if (string=? (elt-name e) n)
-                (elt-data e)
-                (find--loe n (elt-subs e))))
-
-          (define (find--loe n loe)
-            (cond [(empty? loe) false]
-                  [else
-                   (if (not (false? (find--element n (first loe))))
-                       (find--element n (first loe))
-                       (find--loe n (rest loe)))]))]
-    (find--element n e)))
+  (find--element n e))
 
 ;
 ; PROBLEM
